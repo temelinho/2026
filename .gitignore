@@ -1,0 +1,8 @@
+# Güvenlik: yalnızca şifreli yayın dosyaları depoya girebilir.
+*
+!.gitignore
+!index.html
+!stil.css
+!zemin.js
+!kilit.js
+!kasa.bin
