@@ -149,7 +149,7 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
   border-radius: calc(3 * var(--u));
   background: #242424;
 }
-.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--odak, 50% 50%); }
 .foto.bos { background: radial-gradient(circle at var(--bx, 30%) var(--by, 25%), #36c4ce 0 6%, #b9e3fb 20%, #8b83f9 36%, #f45f52 44%, #4e842c 53%, #2f4f1f 66%, #1c1c1c 84%); }
 
 /* Kapak */
@@ -184,7 +184,7 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
 .secenek:disabled { cursor: default; opacity: .4; }
 .secenek.dogru { background: var(--limon); opacity: 1; }
 .secenek.yanlis { background: var(--mercan); opacity: 1; }
-.fotolu { grid-template-columns: 1fr 1fr; }
+.fotolu { grid-template-columns: 1fr 1fr; width: 100%; max-width: calc(86 * var(--u)); }
 .fotolu .secenek { position: relative; height: 16.5cqh; padding: 0; overflow: hidden; color: #fff; background: #242424; font-size: max(14px, calc(3.9 * var(--u))); }
 .fotolu .secenek:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .fotolu .foto { position: absolute; inset: 0; border-radius: inherit; }
@@ -204,7 +204,7 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
 .liste small { font-size: max(13px, calc(3.6 * var(--u))); color: var(--soluk); }
 
 /* Yer ve statü */
-.yer h2, .statu h2, .ikiz h2 { color: var(--yazi); font-size: calc(7 * var(--u)); }
+.statu h2, .ikiz h2 { color: var(--yazi); font-size: calc(7 * var(--u)); }
 .yer .dev, .statu .dev { font-size: calc(var(--boy, 24) * var(--u)); overflow-wrap: anywhere; }
 
 /* Zaman makinesi */
@@ -212,10 +212,10 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
 .kareler { position: relative; width: 100%; height: 60cqh; }
 .kare { position: absolute; inset: 0; display: flex; flex-direction: column; gap: calc(3 * var(--u)); opacity: 0; transition: opacity .3s; }
 .kare.acik { opacity: 1; }
-.kare .foto { flex: 1; min-height: 0; }
-.kare .foto img, .kare .foto.bos { transform: scale(1.06); transition: transform 3s ease-out; }
-.kare.acik .foto img, .kare.acik .foto.bos { transform: none; }
-.kare.genis .foto { flex: none; aspect-ratio: 702 / 452; }
+.kare .foto { flex: 1; min-height: 0; max-width: calc(86 * var(--u)); }
+.kare .foto img { transform-origin: var(--odak, 50% 50%); transform: scale(calc(1 + var(--yakin, 0) * (1 - var(--t, 1)))); }
+.kare.kayan .foto img { object-position: 50% calc(1% * (var(--y0) + (var(--y1) - var(--y0)) * var(--t, 1))); }
+.kare.genis .foto { flex: none; aspect-ratio: var(--oran); }
 .kare .dev { font-size: calc(17 * var(--u)); }
 .kare p { font-weight: 650; }
 
@@ -244,6 +244,14 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
 /* Ruh ikizi */
 .ikiz .foto { width: calc(50 * var(--u)); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 5px var(--zemin), 0 0 0 9px var(--mercan), 0 0 0 16px var(--eflatun); }
 .ikiz .dev { font-size: calc(18 * var(--u)); }
+.slayt.yer { justify-content: center; gap: calc(6 * var(--u)); }
+.mercek { position: relative; flex: none; align-self: center; width: min(78 * var(--u), 40cqh); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 calc(16 * var(--u)) rgb(139 131 249 / .38); }
+.mercek canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.yer .yazi { min-height: 34cqh; display: grid; gap: calc(3 * var(--u)); align-content: start; }
+.yer .yazi h2 { color: var(--eflatun); }
+.yer .yazi .dev { color: var(--limon); }
+.igne { position: absolute; left: 50%; top: 50%; width: calc(10 * var(--u)); aspect-ratio: 1; margin: calc(-12.1 * var(--u)) 0 0 calc(-5 * var(--u)); border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--mercan); box-shadow: 0 0 0 3px #fff; }
+.igne::after { content: ""; position: absolute; inset: 31%; border-radius: 50%; background: #fff; }
 .ikiz .araniyor { margin-top: 46cqh; gap: calc(3 * var(--u)); }
 .ikiz .bulundu, .ikiz .araniyor { display: grid; justify-items: center; }
 .ikiz .bulundu { gap: calc(6 * var(--u)); }
@@ -283,8 +291,8 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
 .mektup p.imza { font-size: max(16px, calc(4.6 * var(--u))); color: var(--limon); letter-spacing: 0; }
 
 /* Özet kartı */
-.ozetkart { width: 100%; padding: calc(5 * var(--u)); border-radius: calc(5 * var(--u)); background: rgb(18 18 20 / .93); text-align: left; display: grid; gap: calc(4 * var(--u)); }
-.ozetkart .foto { width: 100%; height: 25cqh; }
+.ozetkart { width: 100%; max-width: calc(86 * var(--u)); margin-inline: auto; padding: calc(5 * var(--u)); border-radius: calc(5 * var(--u)); background: rgb(18 18 20 / .93); text-align: left; display: grid; gap: calc(4 * var(--u)); }
+.ozetkart .foto { width: 100%; aspect-ratio: 1168 / 900; }
 .ozetkart header { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
 .ozetkart header .dev { font-size: calc(17 * var(--u)); color: var(--buz); padding: 0 .05em 0 0; }
 .ozetkart header p { font-weight: 650; }
@@ -330,10 +338,15 @@ p { font-size: max(16px, calc(4.5 * var(--u))); line-height: 1.38; text-wrap: pr
   .mektup.aktif > :nth-child(3) { animation-delay: 2.8s; }
   .mektup.aktif > :nth-child(n+4) { animation-delay: 4.2s; }
   .liste.aktif li { animation: gel .5s cubic-bezier(.2, .9, .3, 1) backwards; animation-delay: calc(var(--i) * .16s); }
+  .yer.aktif .yazi > * { animation: gel .5s cubic-bezier(.2, .9, .3, 1) backwards; }
+  .yer.aktif .yazi > :nth-child(2) { animation-delay: .12s; }
+  .yer.aktif .yazi > :nth-child(3) { animation-delay: .3s; }
+  .igne { animation: dus .55s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  @keyframes dus { from { opacity: 0; translate: 0 -120px; } }
   @keyframes gel { from { opacity: 0; translate: 0 26px; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kart, .kare, .kare .foto, .kare .foto img { transition: none; }
+  .kart, .kare { transition: none; }
 }
 
 /* Kilit ekranı (yalnızca yayınlanan sürümde) */

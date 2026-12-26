@@ -24,6 +24,14 @@
     return crypto.subtle.decrypt({ name: "AES-GCM", iv: veri.slice(16, 28) }, anahtar, veri.slice(28));
   };
 
+  // Doğru açılan linkin kodu bu cihazda kalır, sonraki girişlerde yalnızca şifre yeter.
+  const hatirla = (kod) => {
+    try {
+      if (kod) localStorage.setItem("ozet2026", kod);
+      return localStorage.getItem("ozet2026");
+    } catch { return null; }
+  };
+
   const calistir = (kod) => {
     const s = document.createElement("script");
     s.textContent = kod;
@@ -51,8 +59,8 @@
   form.addEventListener("submit", async (o) => {
     o.preventDefault();
     if (!kutu.value.trim()) return kutu.focus();
-    const kod = new URLSearchParams(location.hash.slice(1)).get("k");
-    if (!kod) { durum.textContent = "Bu link eksik. Sana gönderilen linkin tamamını aç."; return; }
+    const kod = new URLSearchParams(location.hash.slice(1)).get("k") || hatirla();
+    if (!kod) { durum.textContent = "Bu cihazda ilk kez açıyorsun. Bir kere sana gönderilen linkten gir, sonra şifre yeter."; return; }
     dugme.disabled = true;
     durum.textContent = "Açılıyor…";
     let veri;
@@ -61,6 +69,7 @@
     let duz;
     try { duz = await coz(veri, kutu.value, kod); }
     catch { durum.textContent = "Şifre bu değil, bir daha dene."; dugme.disabled = false; kutu.select(); return; }
+    hatirla(kod);
     ac(duz);
   });
 })();
